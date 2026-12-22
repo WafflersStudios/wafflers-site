@@ -1,0 +1,33 @@
+# Checks YouTube every 30 minutes and republishes the site when there's a new upload.
+name: site
+on:
+  push: {branches: [main]}
+  schedule: [{cron: '13,43 * * * *'}]
+  workflow_dispatch:
+permissions: {contents: write, pages: write, id-token: write}
+concurrency: site
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment: {name: github-pages, url: '${{ steps.deploy.outputs.page_url }}'}
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 update.py --selftest
+      - name: Check YouTube
+        if: github.event_name != 'push'
+        run: python3 update.py
+      - id: diff
+        run: git diff --quiet || echo "changed=1" >> "$GITHUB_OUTPUT"
+      - if: steps.diff.outputs.changed || github.event_name != 'schedule'
+        uses: actions/upload-pages-artifact@v5
+        with: {path: public}
+      - id: deploy
+        if: steps.diff.outputs.changed || github.event_name != 'schedule'
+        uses: actions/deploy-pages@v5
+      # Saved last, so a failed deploy is retried on the next run.
+      - name: Save the new list
+        if: steps.diff.outputs.changed
+        run: |
+          git config user.name "wafflers-site"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -am "New uploads" && git push

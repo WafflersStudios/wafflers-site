@@ -1,0 +1,7 @@
+__pycache__/
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/critique/
+before-upgrade/
+PRODUCT.md
+.impeccable/

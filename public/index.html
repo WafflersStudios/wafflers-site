@@ -123,10 +123,12 @@ let all = [];
 
 const card = v => `<a class="v" data-v="${esc(v.id)}" href="${esc(url(v))}"><span class="im"><img loading="lazy" src="${esc(v.thumb)}" alt=""></span><strong>${esc(v.title)}</strong><small>${len(v)} ${[v.sport, day(v.published)].filter(Boolean).map(esc).join(', ')}</small>${v.short || !v.blurb ? '' : `<span class="b">${esc(v.blurb)}</span>`}</a>`;
 
-function grid(vs, kind, key) {
+const IG = '<a class="ig" href="https://www.instagram.com/wafflers_studios/"><span>More on Instagram</span><small>@wafflers_studios</small></a>';
+
+function grid(vs, kind, key, extra = '') {
   if (!vs.length) return '';
   const k = key + kind, cut = !open.has(k) && vs.length > CAP[kind];
-  return `<div class="${kind}s">${(cut ? vs.slice(0, CAP[kind]) : vs).map(card).join('')}</div>` +
+  return `<div class="${kind}s">${(cut ? vs.slice(0, CAP[kind]) : vs).map(card).join('')}${extra}</div>` +
     (cut ? `<button type="button" class="btn more${/stories|news/.test(key) ? '' : ' dark-on-light'}" data-more="${k}">Show all ${vs.length} ${kind === 'long' ? 'full videos' : 'shorts'}</button>` : '');
 }
 
@@ -134,7 +136,7 @@ function draw() {
   const f = new FormData($('f')), show = f.get('show'), sp = f.get('sport'), len = f.get('len');
   const vs = all.filter(v => (!sp || v.sport === sp) && (!len || v.short === (len === 'short')));
   let html = '';
-  const room = (id, head, what, g, key) => `<section class="room r-${id} band${id === 'news' ? ' navy' : id === 'stories' ? ' dark' : ''}" id="${id}"><div class="in">${id === 'memes' ? `<div class="note">${head}<p>${what}</p></div>` : `${head}<p>${what}</p>`}${grid(g.filter(v => !v.short), 'long', key)}${grid(g.filter(v => v.short), 'short', key)}</div></section>`;
+  const room = (id, head, what, g, key) => `<section class="room r-${id} band${id === 'news' ? ' navy' : id === 'stories' ? ' dark' : ''}" id="${id}"><div class="in">${id === 'memes' ? `<div class="note">${head}<p>${what}</p></div>` : `${head}<p>${what}</p>`}${grid(g.filter(v => !v.short), 'long', key)}${grid(g.filter(v => v.short), 'short', key, id === 'memes' ? IG : '')}</div></section>`;
   if (show === 'latest') {
     if (vs.length) html = room('latest', '<h2>Latest</h2>', 'Newest first.', vs, 'latest');
   } else for (const [id, name, what] of GROUPS) {
@@ -167,6 +169,12 @@ document.addEventListener('click', e => {
   const a = e.target.closest('[data-v]'), m = e.target.closest('[data-more]');
   if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey && play(a.dataset.v, true)) e.preventDefault();
   if (m) { open.add(m.dataset.more); draw(); }
+  // mailto does nothing on a computer with no mail app, so copy the address too and say where it went.
+  if (e.target.closest('a[href^="mailto:"]')) {
+    navigator.clipboard?.writeText('wafflersstudios@gmail.com').catch(() => {});
+    const t = $('toast'); t.hidePopover?.(); t.showPopover?.();
+    clearTimeout(t.timer); t.timer = setTimeout(() => t.hidePopover?.(), 7000);
+  }
 });
 $('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').close(); });
 $('dx').addEventListener('click', () => $('dlg').close());
@@ -236,5 +244,6 @@ fetch('videos.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw r.status;
 }).catch(e => { console.error(e); $('work').hidden = true; });
 }
 </script>
+<div id="toast" popover="manual" role="status"><span>Copied <b>wafflersstudios@gmail.com</b></span><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=wafflersstudios@gmail.com" target="_blank" rel="noopener">Write in Gmail</a></div>
 </body>
 </html>

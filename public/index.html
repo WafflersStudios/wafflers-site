@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#141352">
 <link rel="icon" href="icon.png">
 <link rel="preload" href="fonts/Anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=5">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Luke Hartman","jobTitle":"Sports commentator, journalist and pundit","nationality":"South African","worksFor":{"@type":"Organization","name":"Wafflers Studios"},"sameAs":["https://www.youtube.com/@wafflersstudios","https://www.instagram.com/wafflers_studios/","https://www.tiktok.com/@wafflersstudios"]}
 </script>
@@ -28,7 +28,7 @@
     <h1>Wafflers <span>Studios<svg viewBox="0 0 660 90" preserveAspectRatio="none" aria-hidden="true"><path d="M6 18Q330 4 654 16L654 26Q600 30 590 40Q586 82 572 84Q560 84 558 44Q548 30 470 30Q420 30 414 46Q410 66 400 66Q390 66 388 46Q382 30 240 32Q170 34 166 52Q160 90 146 90Q132 90 130 50Q126 32 6 30Z" fill="url(#syrup)"/></svg></span></h1>
     <p class="who">Luke Hartman<br>Commentator, journalist, pundit</p>
     <p class="about">I tell the stories of sport from a South African point of view, and I want to do it for a living. These days I check every fact against an official source or two independent outlets before it airs.</p>
-    <div class="btns"><a class="btn waffle" href="#menu">See the menu</a><a class="btn" href="mailto:wafflersstudios@gmail.com">Email me</a></div>
+    <div class="btns"><a class="btn waffle" href="#menu">See the menu</a><a class="btn syrup" href="mailto:wafflersstudios@gmail.com">Email me</a></div>
     <p class="motto hand">We Are Just Fans</p>
   </div>
   <div class="plate">
@@ -68,7 +68,7 @@
   <div class="sel">
     <select id="sport" name="sport" aria-label="Sport"><option value="">Every sport</option></select>
     <select id="len" name="len" aria-label="Length"><option value="">Any length</option><option value="long">Full videos</option><option value="short">Shorts</option></select>
-    <a class="btn" href="mailto:wafflersstudios@gmail.com">Email me</a>
+    <a class="btn syrup" href="mailto:wafflersstudios@gmail.com">Email me</a>
   </div>
 </form></div>
 
@@ -90,6 +90,15 @@
   <div class="btns"><a class="btn waffle" href="mailto:wafflersstudios@gmail.com">Email me</a><button class="btn" id="dx" type="button" autofocus>Close</button><a class="btn" id="dy" target="_blank" rel="noopener">YouTube</a></div>
 </div></div></dialog>
 
+<form id="mail" popover="manual" aria-labelledby="mailh">
+  <header><img src="art/mark.webp" alt="" width="42" height="42"><h2 id="mailh">New message <span class="hand">to Luke</span></h2><button type="button" class="x" data-close aria-label="Close">&times;</button></header>
+  <p class="to">To: wafflersstudios@gmail.com</p>
+  <label>Your name<input name="name" autocomplete="name" required></label>
+  <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+  <label>Message<textarea name="message" rows="6" required></textarea></label>
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="foot"><button class="btn waffle" type="submit">Send</button><p class="st" role="status"></p></div>
+</form>
 <script>
 {
 // id, name, what it is, filter label, waffle topping
@@ -169,13 +178,11 @@ document.addEventListener('click', e => {
   const a = e.target.closest('[data-v]'), m = e.target.closest('[data-more]');
   if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey && play(a.dataset.v, true)) e.preventDefault();
   if (m) { open.add(m.dataset.more); draw(); }
-  // mailto does nothing on a computer with no mail app, so copy the address too and say where it went.
-  if (e.target.closest('a[href^="mailto:"]')) {
-    navigator.clipboard?.writeText('wafflersstudios@gmail.com').catch(() => {});
-    const t = $('toast'); t.hidePopover?.(); t.showPopover?.();
-    clearTimeout(t.timer); t.timer = setTimeout(() => t.hidePopover?.(), 7000);
+  // Email buttons open the compose box; the mailto link stays for anyone without JavaScript.
+  if (e.target.closest('a[href^="mailto:"]') && !e.ctrlKey && !e.metaKey) {
+    e.preventDefault(); const f = $('mail'); (document.querySelector('dialog[open]') || document.body).append(f); f.querySelector('.st').textContent = ''; f.showPopover(); f.elements.name.focus();
   }
-});
+  if (e.target.closest('[data-close]')) $('mail').hidePopover();});
 $('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').close(); });
 $('dx').addEventListener('click', () => $('dlg').close());
 $('dlg').addEventListener('close', () => {
@@ -242,8 +249,29 @@ fetch('videos.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw r.status;
   const h = decodeURIComponent(location.hash.slice(1));
   if (h && !play(h)) $(h)?.scrollIntoView();
 }).catch(e => { console.error(e); $('work').hidden = true; });
+
+// Web3Forms delivers the message to wafflersstudios@gmail.com. Without a key it's a preview: nothing is sent.
+const WEB3FORMS_KEY = '874ca248-9f26-45cd-9783-0feee0c49747';
+// Esc closes the box first (and leaves the player open), wherever focus is.
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('mail').matches(':popover-open')) { e.preventDefault(); $('mail').hidePopover(); } }, true);
+$('mail').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, st = f.querySelector('.st'), go = f.querySelector('[type=submit]'), d = new FormData(f);
+  if (d.get('botcheck')) return;
+  d.append('access_key', WEB3FORMS_KEY);
+  d.append('subject', `Portfolio message from ${d.get('name')}`);
+  d.append('from_name', 'lukehartman.com');
+  go.disabled = true; st.textContent = 'Sending...';
+  try {
+    if (!WEB3FORMS_KEY) await new Promise(r => setTimeout(r, 700));
+    else { const r = await (await fetch('https://api.web3forms.com/submit', {method: 'POST', body: d})).json(); if (!r.success) throw r; }
+    f.reset(); st.textContent = WEB3FORMS_KEY ? "Sent. Thanks, I'll reply soon." : 'Preview: this would now be in your inbox.';
+  } catch { st.innerHTML = 'That didn\'t send. Please email <a href="mailto:wafflersstudios@gmail.com">wafflersstudios@gmail.com</a>.'; }
+  go.disabled = false;
+});
+
 }
 </script>
-<div id="toast" popover="manual" role="status"><span>Copied <b>wafflersstudios@gmail.com</b></span><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=wafflersstudios@gmail.com" target="_blank" rel="noopener">Write in Gmail</a></div>
+
 </body>
 </html>

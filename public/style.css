@@ -274,7 +274,7 @@ html{scroll-padding-top:146px}
 }
 @media(max-width:820px){
 .hero .in{grid-template-columns:minmax(0,1fr);gap:0}
-.hero .txt{padding-block:36px 0;gap:16px}
+.hero .txt{padding-block:36px 0;gap:16px}.hero h1{font-size:min(24vw,150px)}.who{font-size:min(7vw,40px)}.who::first-line{font-size:1.45em}
 .plate{margin-right:0}.waf{width:100%}.luke{width:82%}
 .menu-wrap{padding-block:64px;padding-inline:12px}.menu{padding:30px 22px 30px}
 .menu header{flex-wrap:wrap;gap:10px 12px;margin-bottom:22px}.menu header img{width:46px}

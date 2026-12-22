@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#141352">
 <link rel="icon" href="icon.png">
 <link rel="preload" href="fonts/Anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Luke Hartman","jobTitle":"Sports commentator, journalist and pundit","nationality":"South African","worksFor":{"@type":"Organization","name":"Wafflers Studios"},"sameAs":["https://www.youtube.com/@wafflersstudios","https://www.instagram.com/wafflers_studios/","https://www.tiktok.com/@wafflersstudios"]}
 </script>
@@ -269,6 +269,15 @@ $('mail').addEventListener('submit', async e => {
   } catch { st.innerHTML = 'That didn\'t send. Please email <a href="mailto:wafflersstudios@gmail.com">wafflersstudios@gmail.com</a>.'; }
   go.disabled = false;
 });
+
+
+// The photo stops at the hero's edge; the drips under it carry its bottom row of colour (art/luke-edge.webp), so the blazer and shirt drip too.
+const drip = document.querySelector('.drips'), me = document.querySelector('.luke');
+const pour = () => {
+  const a = drip.getBoundingClientRect(), r = me.getBoundingClientRect();
+  drip.style.setProperty('--me', `url(art/luke-edge.webp) ${r.left - a.left}px 0/${r.width}px 100% no-repeat,`);
+};
+if (drip && me) { me.complete ? pour() : me.addEventListener('load', pour); new ResizeObserver(pour).observe(me); }
 
 }
 </script>

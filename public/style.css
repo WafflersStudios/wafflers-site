@@ -3,7 +3,7 @@
 @font-face{font-family:Caveat;font-weight:700;src:url(fonts/Caveat.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"DM Sans";font-weight:100 1000;src:url(fonts/DMSans.woff2) format("woff2");font-display:swap}
 :root{--navy:#141352;--deep:#0e0d3c;--gold:#C4B05A;--crisp:#F3D48A;--batter:#FBF3E1;--waffle:#E2AE57;--crust:#B97C2C;--syrup:#7A3E0E;--syrup2:#C2741A;--butter:#FFE7A0;--red:#B0222B;--soft:#cfcee8;
---pour:linear-gradient(180deg,#B9681A,#8E4A12);--pocket:radial-gradient(circle at 50% 40%,#C98B36,#9C6421);
+--pour:linear-gradient(180deg,#B9681A,#8E4A12);--bdrip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 22' preserveAspectRatio='none'%3E%3Cpath d='M0 0H110V3H0ZM11 0Q16 0 16.5 4Q16.5 19 22 19Q27.5 19 27.5 4Q28 0 33 0ZM52 0Q57 0 57.5 4Q57.5 12 62 12Q66.5 12 66.5 4Q67 0 72 0ZM79.5 0Q84.5 0 85.0 4Q85.0 16 90 16Q95.0 16 95.0 4Q95.5 0 100.5 0Z'/%3E%3C/svg%3E");--pocket:radial-gradient(circle at 50% 40%,#C98B36,#9C6421);
 --display:"Anton",Impact,"Arial Narrow",sans-serif;--hand:"Caveat","Ink Free",cursive;
 --drip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 44' preserveAspectRatio='none'%3E%3Cpath d='M0 0H600V8Q566 8 560 14Q556 42 546 42Q536 42 533 16Q528 8 430 8Q392 8 387 13Q383 27 374 27Q365 27 362 13Q357 8 226 8Q190 8 185 16Q181 37 170 37Q160 37 157 15Q152 8 92 8Q66 8 62 12Q58 22 51 22Q44 22 41 12Q38 8 0 8Z'/%3E%3C/svg%3E");
 color-scheme:light}
@@ -107,12 +107,13 @@ p{margin:0;text-wrap:pretty}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 auto 0 0;padding:3px;border:0}
 .chips label{flex:none;cursor:pointer;position:relative}
 .chips input{position:absolute;opacity:0;inset:0;cursor:pointer}
-.chips span{display:flex;align-items:center;min-height:44px;padding:0 16px;font-weight:700;font-size:15px;border:2px solid var(--navy);white-space:nowrap}
-.chips input:checked+span{background:var(--navy);color:#fff}
+.chips span{display:flex;align-items:center;min-height:44px;padding:2px 16px 0;font:400 18px/1 var(--display);text-transform:uppercase;letter-spacing:.03em;border:2px solid var(--navy);border-radius:10px;background:#fff;white-space:nowrap;transition:background .15s}
+.chips label:hover input:not(:checked)+span{background:var(--butter)}
+.chips input:checked+span{background:var(--navy);color:var(--crisp)}
 .chips input:focus-visible+span{outline:3px solid var(--syrup);outline-offset:1px}
 .sel{display:flex;gap:8px;flex:none}
 .bar .btn{min-height:44px;padding:0 16px;font-size:15px;border-color:var(--navy);background:var(--crisp);color:var(--navy);flex:none}
-select{font:700 16px "DM Sans",system-ui,sans-serif;color:var(--navy);background:#fff;border:2px solid var(--navy);border-radius:0;min-height:44px;padding:0 10px;max-width:100%}
+select{font:400 18px/1 var(--display);text-transform:uppercase;letter-spacing:.03em;color:var(--navy);border:2px solid var(--navy);border-radius:10px;min-height:44px;padding:2px 34px 0 12px;max-width:100%;appearance:none;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237A3E0E' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") right 12px center/12px 8px no-repeat}
 
 /* The work. Each strand keeps the look it has on the channel. */
 main{min-height:60vh}
@@ -176,23 +177,23 @@ main{min-height:60vh}
 #mail{inset:auto 24px 0 auto;margin:0;width:min(410px,100vw);padding:0 20px 20px;color:var(--navy);border:0;border-radius:16px 16px 0 0;background:var(--batter);
  box-shadow:0 -8px 44px rgba(8,7,36,.5);display:none;flex-direction:column;gap:14px}
 #mail:popover-open{display:flex}
-#mail header{position:relative;display:flex;align-items:center;gap:12px;margin:0 -20px 12px;padding:10px 6px 10px 14px;background:var(--navy);color:#fff;border-radius:16px 16px 0 0}
-#mail header::after{content:"";position:absolute;inset:calc(100% - 2px) 16px auto;height:22px;background:var(--navy);-webkit-mask:var(--drip) 0 0/420px 22px repeat-x;mask:var(--drip) 0 0/420px 22px repeat-x}
-#mail header img{width:42px;flex:none}
+#mail header{position:relative;display:flex;align-items:center;gap:12px;margin:0 -20px 12px;padding:10px 6px 10px 14px;background:var(--waffle);color:var(--navy);border-radius:16px 16px 0 0}
+#mail header::after{content:"";position:absolute;inset:calc(100% - 2px) 0 auto;height:22px;background:var(--waffle);-webkit-mask:var(--drip) 0 0/420px 22px repeat-x;mask:var(--drip) 0 0/420px 22px repeat-x}
+#mail header .mk{width:42px;height:42px;flex:none;background:var(--navy);-webkit-mask:url(art/mark.webp) center/contain no-repeat;mask:url(art/mark.webp) center/contain no-repeat}
 #mail h2{font:400 25px/1 var(--display);letter-spacing:.02em}
-#mail h2 .hand{font-size:27px;color:var(--crisp);margin-left:4px}
-#mail .x{margin-left:auto;background:none;border:0;color:#fff;font-size:30px;line-height:1;width:44px;height:44px;cursor:pointer;border-radius:50%}
-#mail .x:hover{background:rgba(255,255,255,.14)}
+#mail h2 .hand{font-size:27px;color:var(--syrup);margin-left:4px}
+#mail .x{margin-left:auto;background:none;border:0;color:var(--navy);font-size:30px;line-height:1;width:44px;height:44px;cursor:pointer;border-radius:50%}
+#mail .x:hover{background:rgba(20,19,82,.12)}
 #mail .to{font-size:14px;color:var(--navy);opacity:.75;text-align:right}
 #mail label{display:grid;gap:4px;font:700 25px/1 var(--hand);color:var(--navy)}
-#mail input,#mail textarea{font:16px/26px "DM Sans",system-ui,sans-serif;color:var(--navy);background:#fff;border:2px solid var(--navy);border-radius:12px;padding:10px 14px;width:100%;resize:vertical;transition:border-color .2s,box-shadow .2s}
+#mail input,#mail textarea{font:16px/26px "DM Sans",system-ui,sans-serif;color:var(--navy);background:#fff;border:2px solid #B57F22;border-radius:12px;padding:10px 14px;width:100%;resize:vertical;transition:border-color .2s,box-shadow .2s}
 #mail textarea{background:linear-gradient(transparent 25px,rgba(20,19,82,.11) 25px) 0 10px/100% 26px local,#fff}
 #mail input:focus-visible,#mail textarea:focus-visible{outline:0;border-color:var(--navy);box-shadow:0 0 0 4px rgba(226,174,87,.55)}
 #mail .hp{position:absolute;left:-9999px}
 #mail .foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px}
 #mail .st{font-size:14px;font-weight:700}
 #mail .st a{color:var(--navy)}
-@media (max-width:820px){.bar .btn.syrup{padding-inline:12px}.bar .btn.syrup::before{display:none}#mail{inset:auto 0 0;width:100%}}
+@media (max-width:820px){.bar .btn.syrup{padding-inline:12px}#mail{inset:auto 0 0;width:100%}}
 .r-news{--meta:var(--soft);--tri:var(--crisp)}
 
 /* Player */
@@ -232,14 +233,13 @@ footer .motto{text-align:center;margin-top:18px}
 .btn:hover{background:#fff;border-color:#fff;color:var(--navy)}
 .btn.waffle:hover{background:repeating-linear-gradient(90deg,transparent 0 5px,rgba(156,100,33,.3) 5px 21px),linear-gradient(135deg,#F3D48A,#E2AE57)}
 .btn.waffle:hover::before{transform:scaleY(1.5)}
-.btn.syrup{position:relative;border:0;border-radius:12px;gap:10px;color:var(--batter);padding:14px 24px 12px;font:400 22px/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;background:var(--pour);box-shadow:0 12px 22px rgba(0,0,0,.28);transition:transform .12s}
-.btn.syrup::before{content:"";width:1.05em;height:.8em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath d='M2 2h20v14H2zM2 2l10 8 10-8' fill='none' stroke='%23000' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath d='M2 2h20v14H2zM2 2l10 8 10-8' fill='none' stroke='%23000' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
-.btn.syrup::after{content:"";position:absolute;inset:calc(100% - 2px) 12px auto;height:18px;background:#8E4A12;-webkit-mask:var(--drip) 0 0/300px 18px repeat-x;mask:var(--drip) 0 0/300px 18px repeat-x;transform-origin:top;transition:transform .35s cubic-bezier(.16,1,.3,1)}
-.btn.syrup:hover,.bar .btn.syrup:hover{background:linear-gradient(180deg,#CC8026,#9A5214);color:#fff}
-.btn.syrup:hover::after{transform:scaleY(1.6)}
+.btn.syrup{position:relative;border:0;border-radius:12px;color:var(--batter);padding:14px 24px 12px;font:400 22px/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;background:var(--pour);box-shadow:0 12px 22px rgba(0,0,0,.28);transition:transform .12s,filter .2s}
+.btn.syrup::after{content:"";position:absolute;inset:calc(100% - 3px) 12px auto;height:20px;background:#8E4A12;-webkit-mask:var(--bdrip) 0 0/100% 100% no-repeat;mask:var(--bdrip) 0 0/100% 100% no-repeat;transform-origin:top;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.btn.syrup:hover,.bar .btn.syrup:hover{background:var(--pour);color:#fff;filter:brightness(1.12)}
+.btn.syrup:hover::after{transform:scaleY(1.45)}
 .btn.syrup:active{transform:translateY(3px)}
 .bar .btn.syrup{min-height:44px;padding:8px 16px 6px;font-size:19px;border-radius:10px;background:var(--pour);color:var(--batter);box-shadow:none}
-.bar .btn.syrup::after{height:12px;inset:calc(100% - 2px) 8px auto;-webkit-mask-size:200px 12px;mask-size:200px 12px}
+.bar .btn.syrup::after{height:14px;inset:calc(100% - 2px) 10px auto}
 .bar .btn:hover,.btn.dark-on-light:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
 .v:hover .im::after,.item:hover .im::after{transform:none}
 .v:hover strong,.item:hover .line span,.also a:hover .line span,.peek:hover strong{text-decoration:underline;text-underline-offset:3px}
@@ -291,8 +291,8 @@ html{scroll-padding-top:146px}
 .r-memes .shorts{grid-template-columns:none;padding-top:16px}.r-memes .ig{min-height:0;font-size:28px}
 /* more filters than fit: the row fades out at the edge, so it reads as scrollable */
 .chips{gap:6px;padding-right:32px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
-.chips span,.bar .btn{font-size:14px;padding:0 11px}
-select{padding:0 4px}
+.chips span,.bar .btn,select{font-size:16px}.chips span{padding:2px 11px 0}
+select{padding:2px 24px 0 8px;background-position:right 7px center;font-size:15px}
 dialog.s .pl{grid-template-columns:minmax(0,1fr);justify-items:center}
 dialog.s iframe{height:56dvh;max-width:100%}
 dialog.s .meta{justify-self:stretch}

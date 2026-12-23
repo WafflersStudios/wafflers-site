@@ -127,9 +127,13 @@ def secs(vid):
 
 def main():
     old = json.loads(DATA.read_text("utf-8")) if DATA.exists() else []
-    new = parse_feed(get(f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL}"))
+    # YouTube's feed has short outages (503s). Skip quietly; the next run, 30 minutes later, catches up.
+    try:
+        new = parse_feed(get(f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL}"))
+    except OSError as e:
+        return print(f"YouTube's feed didn't answer ({e}). Nothing changed; trying again next run.")
     if not new:
-        sys.exit("YouTube's feed came back empty. Nothing changed.")
+        return print("YouTube's feed came back empty. Nothing changed.")
     live = {v["id"] for v in new}
     gone = {v["id"] for v in old if v["id"] not in live and is_gone(v["id"])}
     if len(gone) > 3:  # YouTube blocking us looks the same as everything being deleted
